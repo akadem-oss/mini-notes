@@ -1,8 +1,9 @@
-// Мини-заметки: добавление и просмотр списка.
-// Запуск: bun main.js add "текст" | bun main.js list
+// Мини-заметки: добавление, просмотр и статистика.
+// Запуск: bun main.js add "текст" | bun main.js list | bun main.js count
 
 const fs = require("node:fs");
 const path = require("node:path");
+const stats = require("./stats.js");
 
 const file = path.join(__dirname, "notes.txt");
 
@@ -31,16 +32,21 @@ function show() {
   notes.forEach((note, i) => console.log(i + 1, "-", note));
 }
 
+function count() {
+  console.log(stats.describe(load()));
+}
+
 function main() {
   const command = process.argv[2];
   const rest = process.argv.slice(3);
 
   if (!command) {
-    console.log("Использование: bun main.js add ТЕКСТ | list");
+    console.log("Использование: bun main.js add ТЕКСТ | list | count");
     return;
   }
   if (command === "add") add(rest.join(" "));
   else if (command === "list") show();
+  else if (command === "count") count();
   else console.log("Неизвестная команда:", command);
 }
 
